@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta
+      name="description"
+      content="Order a custom, good-natured prank video made for your special occasion. Ask for a quote on WhatsApp."
+    >
+    <meta name="theme-color" content="#fbf7ee">
+    <title>Plot Twist Studio — Custom Prank Videos</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #211d2b;
+        --muted: #6e6878;
+        --paper: #fbf7ee;
+        --purple: #6c43df;
+        --purple-dark: #5130b8;
+        --lime: #ddf46b;
+        --pink: #ffb9c8;
+        --line: #e8e1d5;
+        font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.05rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--lime);
+        font-size: 1.15rem;
+        transform: rotate(-8deg);
+      }
+
+      .topbar nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .topbar nav a {
+        text-decoration: none;
+      }
+
+      .topbar nav a:hover,
+      .text-link:hover {
+        color: var(--purple);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--purple);
+        color: white;
+        font: inherit;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      .button:hover {
+        background: var(--purple-dark);
+        transform: translateY(-2px);
+      }
+
+      .button-small {
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 0.88rem;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 600px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 36px;
+        padding: 58px 0 72px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--purple-dark);
+        font-size: 0.79rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--purple);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 18px 0;
+        font-size: clamp(3.25rem, 7vw, 6.3rem);
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+      }
+
+      h1 span {
+        color: var(--purple);
+      }
+
+      .hero-copy {
+        max-width: 525px;
+        color: var(--muted);
+        font-size: 1.12rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .text-link {
+        font-size: 0.92rem;
+        font-weight: 800;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      .hero-note {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 410px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #eee6d9;
+        border-radius: 32px;
+        background:
+          radial-gradient(circle at 20% 25%, #fff 0 6%, transparent 6.5%),
+          radial-gradient(circle at 78% 76%, #fff 0 8%, transparent 8.5%),
+          #f3e9ff;
+      }
+
+      .art-sun {
+        position: absolute;
+        top: 44px;
+        right: 48px;
+        display: grid;
+        width: 76px;
+        height: 76px;
+        place-items: center;
+        border: 1px solid rgb(33 29 43 / 10%);
+        border-radius: 50%;
+        background: var(--lime);
+        font-size: 2rem;
+        transform: rotate(12deg);
+      }
+
+      .art-card {
+        position: relative;
+        width: min(285px, 75%);
+        padding: 28px;
+        border: 1px solid rgb(33 29 43 / 10%);
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 22px 60px rgb(66 43 117 / 15%);
+        transform: rotate(-5deg);
+      }
+
+      .art-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.73rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .art-card-icon {
+        display: grid;
+        width: 100%;
+        height: 145px;
+        margin: 20px 0;
+        place-items: center;
+        border-radius: 18px;
+        background: var(--lime);
+        font-size: 4.1rem;
+      }
+
+      .art-card h2 {
+        margin-bottom: 5px;
+        font-size: 1.4rem;
+        letter-spacing: -0.04em;
+      }
+
+      .art-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .sticker {
+        position: absolute;
+        bottom: 45px;
+        left: 32px;
+        display: grid;
+        width: 86px;
+        height: 86px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--pink);
+        font-size: 0.8rem;
+        font-weight: 900;
+        line-height: 1.05;
+        text-align: center;
+        transform: rotate(10deg);
+      }
+
+      .section {
+        padding: 82px 0;
+      }
+
+      .section-heading {
+        max-width: 620px;
+        margin-bottom: 36px;
+      }
+
+      .section-heading h2 {
+        margin: 12px 0;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.065em;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .ideas {
+        background: #f2ecff;
+      }
+
+      .idea-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .idea-card {
+        min-height: 220px;
+        padding: 25px;
+        border: 1px solid rgb(33 29 43 / 8%);
+        border-radius: 22px;
+        background: white;
+      }
+
+      .idea-emoji {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 22px;
+        place-items: center;
+        border-radius: 15px;
+        background: var(--lime);
+        font-size: 1.45rem;
+      }
+
+      .idea-card:nth-child(2) .idea-emoji {
+        background: var(--pink);
+      }
+
+      .idea-card:nth-child(3) .idea-emoji {
+        background: #c7e7ff;
+      }
+
+      .idea-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.18rem;
+        letter-spacing: -0.03em;
+      }
+
+      .idea-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .step {
+        padding-top: 20px;
+        border-top: 2px solid var(--ink);
+      }
+
+      .step-number {
+        color: var(--purple);
+        font-size: 0.8rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+      }
+
+      .step h3 {
+        margin: 12px 0 8px;
+        font-size: 1.25rem;
+        letter-spacing: -0.035em;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .order-section {
+        padding: 80px 0;
+        background: var(--ink);
+        color: white;
+      }
+
+      .order-layout {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+        gap: 64px;
+      }
+
+      .order-section .eyebrow {
+        color: var(--lime);
+      }
+
+      .order-section .eyebrow::before {
+        background: var(--lime);
+      }
+
+      .order-section h2 {
+        margin: 14px 0;
+        font-size: clamp(2.5rem, 5vw, 4.4rem);
+        line-height: 1;
+        letter-spacing: -0.07em;
+      }
+
+      .order-intro {
+        max-width: 390px;
+        color: #c9c3d2;
+      }
+
+      .payment-note {
+        margin-top: 24px;
+        padding: 16px;
+        border: 1px solid rgb(255 255 255 / 17%);
+        border-radius: 15px;
+        color: #ded9e6;
+        font-size: 0.87rem;
+      }
+
+      .payment-note strong {
+        color: white;
+      }
+
+      .order-form {
+        padding: 28px;
+        border-radius: 24px;
+        background: white;
+        color: var(--ink);
+      }
+
+      .field {
+        margin-bottom: 17px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 0.85rem;
+        font-weight: 900;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid #d9d2df;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.93rem;
+      }
+
+      .field textarea {
+        min-height: 105px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--purple);
+        outline: 3px solid rgb(108 67 223 / 15%);
+      }
+
+      .order-form .button {
+        width: 100%;
+        margin-top: 3px;
+      }
+
+      .privacy-note {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .footer {
+        display: flex;
+        min-height: 92px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .footer a {
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          min-height: 68px;
+        }
+
+        .topbar nav {
+          gap: 13px;
+          font-size: 0.8rem;
+        }
+
+        .topbar nav a:not(.button) {
+          display: none;
+        }
+
+        .hero {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding: 58px 0;
+        }
+
+        .hero-art {
+          min-height: 360px;
+        }
+
+        .idea-grid,
+        .steps,
+        .order-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .idea-card {
+          min-height: 0;
+        }
+
+        .section {
+          padding: 62px 0;
+        }
+
+        .order-section {
+          padding: 62px 0;
+        }
+
+        .order-layout {
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .shell {
+          width: min(100% - 28px, 1120px);
+        }
+
+        .brand {
+          font-size: 0.9rem;
+        }
+
+        .topbar nav .button {
+          min-height: 36px;
+          padding: 0 12px;
+          font-size: 0.78rem;
+        }
+
+        .hero-art {
+          min-height: 320px;
+        }
+
+        .art-sun {
+          top: 26px;
+          right: 24px;
+        }
+
+        .sticker {
+          bottom: 25px;
+          left: 18px;
+        }
+
+        .order-form {
+          padding: 20px;
+        }
+
+        .footer {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding: 18px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Plot Twist Studio home">
+        <span class="brand-mark" aria-hidden="true">!</span>
+        Plot Twist Studio
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#ideas">Ideas</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="button button-small" href="#order">Make an order <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero">
+        <div>
+          <span class="eyebrow">A little surprise, made for you</span>
+          <h1>Give them a<br><span>plot twist.</span></h1>
+          <p class="hero-copy">
+            We make custom, good-natured prank videos for birthdays, celebrations,
+            and the people who love a laugh.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#order">Plan a prank <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#how-it-works">How ordering works</a>
+          </div>
+          <p class="hero-note">Your idea, made into a private video. Price confirmed before you pay.</p>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of a surprise video">
+          <div class="art-sun" aria-hidden="true">✦</div>
+          <article class="art-card">
+            <div class="art-card-top"><span>Special delivery</span><span>▶ 00:30</span></div>
+            <div class="art-card-icon" aria-hidden="true">🎁</div>
+            <h2>Wait for it...</h2>
+            <p>A little surprise made just for them.</p>
+          </article>
+          <div class="sticker" aria-hidden="true">made with<br>a wink</div>
+        </div>
+      </section>
+
+      <section class="ideas section" id="ideas">
+        <div class="shell">
+          <div class="section-heading">
+            <span class="eyebrow">A few ideas to start</span>
+            <h2>Make the moment memorable.</h2>
+            <p>Tell us the occasion and the kind of laugh you have in mind. We’ll discuss the idea and quote before making anything.</p>
+          </div>
+          <div class="idea-grid">
+            <article class="idea-card">
+              <div class="idea-emoji" aria-hidden="true">🎂</div>
+              <h3>Birthday surprise</h3>
+              <p>A playful birthday video for a friend or family member.</p>
+            </article>
+            <article class="idea-card">
+              <div class="idea-emoji" aria-hidden="true">💌</div>
+              <h3>Big reveal</h3>
+              <p>Build up to a fun announcement, gift, or special moment.</p>
+            </article>
+            <article class="idea-card">
+              <div class="idea-emoji" aria-hidden="true">✨</div>
+              <h3>Your own idea</h3>
+              <p>Have a different occasion in mind? Pitch it to us on WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="how-it-works">
+        <div class="section-heading">
+          <span class="eyebrow">Simple, from start to finish</span>
+          <h2>Three steps to the surprise.</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">STEP 01</span>
+            <h3>Tell us your idea</h3>
+            <p>Send the occasion, your concept, and any details we should know.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">STEP 02</span>
+            <h3>Confirm the plan</h3>
+            <p>We’ll confirm what we can make, the price, and timing before you decide.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">STEP 03</span>
+            <h3>Pay, then receive</h3>
+            <p>If you approve, we’ll share bank-transfer instructions and deliver the finished video privately.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="order-section" id="order">
+        <div class="shell order-layout">
+          <div>
+            <span class="eyebrow">Your turn</span>
+            <h2>Let’s make<br>them laugh.</h2>
+            <p class="order-intro">
+              Share a few details and we’ll open a WhatsApp message with your order request.
+              Nothing is charged on this website.
+            </p>
+            <div class="payment-note">
+              <strong>Payment:</strong> We’ll agree on the price first. Bank details are
+              shared privately in WhatsApp after you approve the plan.
+            </div>
+          </div>
+
+          <form class="order-form" id="order-form">
+            <div class="field">
+              <label for="customer-name">Your name</label>
+              <input id="customer-name" name="customerName" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="occasion">What’s the occasion?</label>
+              <select id="occasion" name="occasion" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Birthday</option>
+                <option>Gift or surprise</option>
+                <option>Celebration</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="idea">Tell us your idea</label>
+              <textarea
+                id="idea"
+                name="idea"
+                maxlength="700"
+                placeholder="What would make this special? Please don't include private or sensitive information."
+                required
+              ></textarea>
+            </div>
+            <button class="button" type="submit">Continue in WhatsApp <span aria-hidden="true">↗</span></button>
+            <p class="privacy-note">Your request opens in WhatsApp for you to review and send. This site does not store it.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">!</span>
+        Plot Twist Studio
+      </a>
+      <span>Good laughs only. Keep it kind, safe, and private.</span>
+      <a href="https://wa.me/923016072799">Chat with us ↗</a>
+    </footer>
+
+    <script>
+      const orderForm = document.querySelector("#order-form");
+      const whatsappNumber = "923016072799";
+
+      orderForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!orderForm.reportValidity()) return;
+
+        const order = new FormData(orderForm);
+        const message = [
+          "Hi! I'd like to ask about a custom prank video.",
+          `Name: ${order.get("customerName")}`,
+          `Occasion: ${order.get("occasion")}`,
+          `My idea: ${order.get("idea")}`,
+          "Please let me know the price and delivery timing before I confirm."
+        ].join("\n");
+
+        window.open(
+          `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      });
+    </script>
+  </body>
+</html>
