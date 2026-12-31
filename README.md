@@ -2,6 +2,8 @@
 
 A small, mobile-friendly website for requesting custom prank videos.
 
+The page includes an original animated concept preview. It is clearly labeled as an illustration, not filmed customer footage.
+
 ## How orders work
 
 Customers fill in the order form and review a prefilled WhatsApp message before sending it to the business. The site does not collect or store form submissions and does not process payments. Agree on the price first, then share bank-transfer instructions privately through WhatsApp.
