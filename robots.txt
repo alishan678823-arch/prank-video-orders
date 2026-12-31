@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alishan678823-arch.github.io/prank-video-orders/sitemap.xml
